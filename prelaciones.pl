@@ -24,6 +24,7 @@ prela(ci3641, ci3725).
 prela(ci2527, ci3725).
 prela(ci2613, ci3825).
 prela(ci3725, ci4721).
+prela(ci4721, ma1111).
 
 % ------------------------------------------------- tus predicados
 
@@ -40,3 +41,23 @@ cadena(A, B, [A, B]) :- prela(A, B).
 cadena(A, B, [A | Cola]) :-
     prela(A, C),
     cadena(C, B, Cola).
+
+% no_miembro(+X, +Lista)
+% X no esta en la lista si esta vacia, o si es distinto del primero y tampoco esta en la cola
+no_miembro(_, []).
+no_miembro(X, [Y | Cola]) :-
+    X \== Y,
+    no_miembro(X, Cola).
+
+% cadena_segura(+A, ?B, ?Camino) camino es una cadena de A a B que no repite materias
+cadena_segura(A, B, Camino) :-
+    cadena_visitadas(A, B, [A], Camino).
+
+% cadena_visitadas(+A, ?B, +Visitadas, ?Camino)  camino va de A a B sin pasar por las materias de visitadas
+cadena_visitadas(A, B, Visitadas, [A, B]) :-
+    prela(A, B),
+    no_miembro(B, Visitadas).
+cadena_visitadas(A, B, Visitadas, [A | Cola]) :-
+    prela(A, C),
+    no_miembro(C, Visitadas),
+    cadena_visitadas(C, B, [C | Visitadas], Cola).

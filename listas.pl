@@ -7,5 +7,19 @@
 :- encoding(utf8).
 
 % comprimir(+Lista, ?Comprimida)
+comprimir([], []).
+comprimir([X | Cola], C) :-
+    contar(Cola, X, 1, C).
+
+% contar(+Lista, +X, +N, ?Comprimida)
+% comprimida es el resultado cuando ya se llevan N repeticiones de X y falta revisar lista
+contar([], X, N, [X-N]).
+contar([Y | Cola], X, N, C) :-
+    X == Y,
+    M is N + 1,
+    contar(Cola, X, M, C).
+contar([Y | Cola], X, N, [X-N | Resto]) :-
+    X \== Y,
+    contar(Cola, Y, 1, Resto).
 
 % expandir(+Comprimida, ?Lista)

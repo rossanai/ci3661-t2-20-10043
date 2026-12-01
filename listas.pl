@@ -23,3 +23,11 @@ contar([Y | Cola], X, N, [X-N | Resto]) :-
     contar(Cola, Y, 1, Resto).
 
 % expandir(+Comprimida, ?Lista)
+% lista tiene cada elemento X de comprimida repetido N veces y positivo
+expandir([], []).
+expandir([X-1 | Cola], [X | L]) :-
+    expandir(Cola, L).
+expandir([X-N | Cola], [X | L]) :-
+    N > 1,
+    M is N - 1,
+    expandir([X-M | Cola], L).

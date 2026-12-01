@@ -1,5 +1,12 @@
-Declaracion de uso de IA: 
+Declaracion de uso de IA: Utilice Gemini Plus, para entender algunos conceptos de la clase 8 ya que cambiar de Haskell a Prolog
+me enredo un poco. Me confundio la diferencia entre = e is, el manejo de backtracking cuando hay ciclos y los modos de uso,
+aunque al principio me confundi pensando que las etiquetas como (+,-) se escribian en la consola
 
+Tambien me ayudo con varios errores de entorno y a configurar el PATH porque no reconocia el comando swipl, 
+entender los errores de singleton variables o por que fallaba is cuando una variable no estaba ligada todavia, y despistes con
+el REPL (como escribir una consulta cuando seguia esperando ; o . y que me diera Unknown action
+o se comiera las primeras letras del predicado, intentar definir reglas directo en ?-, o no
+recargar el archivo despues de guardar)
 
 
 
@@ -40,3 +47,62 @@ Problema 2e
     comparacion X e Y ya estan ligadas a un nombre. En cambio, si ponemos la condicion al principio, salen parejas repetidas como
     X = madoka, Y = madoka. Esto pasa porque al principio X e Y todavia son variables libres distintas entre si, 
     asi que \== siempre da true y no filtra nada; despues cursa les termina asignando el mismo estudiante
+
+Problema 3c
+
+    Carnet 20-10043, D = [2,0,1,0,0,4,3]
+    Compresion de D: [2-1,0-1,1-1,0-2,4-1,3-1]
+
+(+,+) comprimir([2,0,1,0,0,4,3], [2-1,0-1,1-1,0-2,4-1,3-1]).
+Respuesta: true ; false
+contar recorre toda la lista D y sus pares unifican directo con los que se pasaron,
+al pedir mas respuestas no salen mas porque == y \== son excluyentes y no se cumplen a la vez
+
+(+,-) comprimir([2,0,1,0,0,4,3], C).
+Respuesta: C = [2-1,0-1,1-1,0-2,4-1,3-1] ; false
+es el modo normal para el que esta hecho el predicado, todos los elementos ya tienen
+valor, se comparan sin problema y contar va sumando en el acumulador
+
+(-,+) comprimir(L, [2-1,0-1,1-1,0-2,4-1,3-1]).
+Respuesta: false
+como L no tiene valor, el siguiente elemento Y es una variable libre nueva y la condicion
+X == Y nunca se cumple, por eso contar no logra pasar de 1 y termina fallando al llegar al par 0-2
+
+(-,-) comprimir(L, C).
+Respuesta: L = C, C = [] ; L = [_A], C = [_A-1] ; L = [_A,_B],
+C = [_A-1,_B-1] ; ... (no termina nunca)
+al ser puras variables libres, == siempre falla y \== siempre da true, asi que cada elemento
+queda como una corrida de largo 1 y la lista sigue creciendo ilimitadamente
+
+expandir
+
+(+,+) expandir([2-1,0-1,1-1,0-2,4-1,3-1], [2,0,1,0,0,4,3]).
+Respuesta: true ; false
+cada par va consumiendo los elementos iguales que corresponden en la lista hasta que ambas quedan vacias
+
+(+,-) expandir([2-1,0-1,1-1,0-2,4-1,3-1], L).
+Respuesta: L = [2,0,1,0,0,4,3] ; false
+es el modo para el que esta hecho el predicado, como N ya tiene valor numerico, se puede comparar y restar sin problema
+
+(-,+) expandir(C, [2,0,1,0,0,4,3]).
+Respuesta: C = [2-1,0-1,1-1,0-1,0-1,4-1,3-1] ; error "Arguments are not
+sufficiently instantiated".
+primero entra por la clausula de X-1 para cada elemento, por eso los dos ceros salen separados
+como 0-1, 0-1, al pedir otra respuesta con ; prueba la clausula de X-N pero con N sin valor, y al intentar evaluar N > 1 
+lanza el error
+
+(-,-) expandir(C, L).
+Respuesta: C = L, L = [] ; C = [_A-1], L = [_A] ; C = [_A-1,_B-1],
+L = [_A,_B] ; ... (no se acaban las respuestas)
+la clausula de X-1 siempre tiene exito y va alargando las dos listas indefinidamente, por lo que nunca llega a probar 
+la clausula de X-N
+
+Con mis predicados no se puede comprimir, falla en (-,+) y expandir da primero una respuesta que no es la compresion real 
+y luego da error. El problema es que operadores como ==, \==, > e is exigen que los valores ya esten ligados, y lo que viene 
+ligado cambia segun el modo de uso.
+
+para que un solo predicado funcione bien en (+,-) y (-,+) habria que cambiar esas comparaciones y operaciones aritmeticas, 
+o reordenar las metas, para asegurar que tanto los elementos como las cantidades tengan valor antes de evaluarse
+
+en mi caso, expandir tendria que ser capaz de contar cuantos elementos seguidos son iguales en L cuando N no tiene valor, 
+en vez de intentar restarle 1 a una variable libre

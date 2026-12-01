@@ -74,4 +74,8 @@ puede_inscribir(E, M) :-
     requisitos(M, Ms),
     aprobo_todas(E, Ms).
 
-% companeros(?E1, ?E2)
+% companeros(?E1, ?E2) 
+companeros(E1, E2) :-
+    cursa(E1, M),
+    cursa(E2, M),
+    E1 \== E2.

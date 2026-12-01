@@ -31,3 +31,12 @@ Problema 2c
 
     no es un error, cada true es una demostracion valida de que esta aplazada, solo que la respuesta sale repetida por los dos
     caminos distintos
+
+Problema 2e
+
+    companeros(madoka, homura) tiene exito 2 veces porque comparten dos materias ci2613 y ci3661. Cada materia es una forma 
+    dferente de demostrar la regla, asi que al pedir mas respuestas con ; Prolog retrocede a buscar la siguiente
+    al poner E1 \== E2 al final, companeros(X, Y) solo da parejas de estudiantes distintos, porque para cuando llega a esa 
+    comparacion X e Y ya estan ligadas a un nombre. En cambio, si ponemos la condicion al principio, salen parejas repetidas como
+    X = madoka, Y = madoka. Esto pasa porque al principio X e Y todavia son variables libres distintas entre si, 
+    asi que \== siempre da true y no filtra nada; despues cursa les termina asignando el mismo estudiante

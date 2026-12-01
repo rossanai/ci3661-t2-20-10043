@@ -46,9 +46,16 @@ requisitos(ci2525, [ma1111]).
 
 % ------------------------------------------------- Problema 2
 
-% profesor_de(?Profesor, ?Estudiante)
+% profesor_de(?Profesor, ?Estudiante) profesor le da o le dio clases a estudiante si dicta una materia, que estudiante cursa o curso
+profesor_de(P, E) :-
+    dicta(P, M),
+    cursa(E, M).
 
-% aprobado(?Estudiante, ?Materia)
+% aprobado(?Estudiante, ?Materia) estudiante aprobo materia si la curso y su nota es mayor que 49
+aprobado(E, M) :-
+    cursa(E, M),
+    nota(E, M, N),
+    N > 49.
 
 % aplazado(?Estudiante)
 

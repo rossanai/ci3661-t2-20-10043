@@ -62,8 +62,16 @@ aplazado(E) :-
     nota(E, _, N),
     50 > N.
 
-% aprobo_todas(?Estudiante, +Materias)
+% aprobo_todas(?Estudiante, +Materias) estudiante que aprobo todas las materias si la lista esta vacia, o si
+% aprobo la primera y tambien todas las de la cola
+aprobo_todas(_, []).
+aprobo_todas(E, [M | Cola]) :-
+    aprobado(E, M),
+    aprobo_todas(E, Cola).
 
-% puede_inscribir(?Estudiante, ?Materia)
+% puede_inscribir(?Estudiante, ?Materia) estudiante que puede inscribir una materia si esta tiene requisitos y los aprobo todos
+puede_inscribir(E, M) :-
+    requisitos(M, Ms),
+    aprobo_todas(E, Ms).
 
 % companeros(?E1, ?E2)

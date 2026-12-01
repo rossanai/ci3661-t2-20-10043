@@ -1,0 +1,26 @@
+Declaracion de uso de IA: 
+
+
+
+
+Problema 1c
+
+    Pregunta 1
+      prelacion_total(ma1111, X): no termina nunca de dar respuestas y repite varias. Esto pasa porque prolog busca en profundidad 
+      desde ci2525 agarra primero ci2526, y por ese camino llega a ci4721 que vuelve a ma1111 y reinicia todo. Como esa rama
+      del arbol es infinita y nunca falla, Prolog no retrocede para explorar la rama de ci2611, por eso ci2612 ni las otras salen
+
+      prelacion_total(ci3661, ma1111): da false directo. Como ci3661 no prela a ninguna materia, las dos clausulas fallan de una vez
+      El arbol es finito porque desde ahi no hay forma de caer en el ciclo
+
+    Pregunta 2
+       Invirtiendo las clausulas: con prelacion_total(ma1111, X) ya no sale nada y da error stack overflow, como la clausula 
+       recursiva va primero, prolog sigue bajando por el ciclo antes de llegar al caso base. Con prelacion_total(ci3661, ma1111) 
+       sigue dando false porque prela(ci3661, C) 
+
+       Invirtiendo los objetivos de la clausula recursiva, dejando el caso base primero, con prelacion_total(ma1111, X) si va 
+       dando respuestas como por niveles, primero las directas, despues las de dos pasos y asi, por eso ahora si sale ci2612, 
+       aunque repite varias porque hay distintos caminos. en cambio, con prelacion_total(ci3661, ma1111) se queda pegado y tuve 
+       que hacer ctrl a. Como falla el caso base, entra a la recursiva y llama de nuevo a prelacion_total(C, ma1111) sin haber 
+       pasado por prela primero, asi que se llama a si misma en bucle y esa rama es infinita
+

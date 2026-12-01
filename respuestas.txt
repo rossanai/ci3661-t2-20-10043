@@ -24,3 +24,10 @@ Problema 1c
        que hacer ctrl a. Como falla el caso base, entra a la recursiva y llama de nuevo a prelacion_total(C, ma1111) sin haber 
        pasado por prela primero, asi que se llama a si misma en bucle y esa rama es infinita
 
+Problema 2c
+    aplazado(kyoko) responde true 2 veces. Esto pasa porque Kyoko tiene dos notas menores que 50 ma1111 con 35 y ci3725 con 48, y
+    cada una sirve para demostrar la consulta por separado. Despues de dar el primer true, al pedir otra respuesta con ; 
+    prolog retrocede al punto de eleccion en nota y encuentra la segunda
+
+    no es un error, cada true es una demostracion valida de que esta aplazada, solo que la respuesta sale repetida por los dos
+    caminos distintos

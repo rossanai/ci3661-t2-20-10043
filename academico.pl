@@ -57,7 +57,10 @@ aprobado(E, M) :-
     nota(E, M, N),
     N > 49.
 
-% aplazado(?Estudiante)
+% aplazado(?Estudiante) esta aplazado si tiene alguna nota menor que 50
+aplazado(E) :-
+    nota(E, _, N),
+    50 > N.
 
 % aprobo_todas(?Estudiante, +Materias)
 
